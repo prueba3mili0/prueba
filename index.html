@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            transition: background-color 0.5s ease; 
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Prueba de cambio de color</h1>
+
+    <button onclick="cambiarColor()">Cambiar Color de Fondo</button>
+
+    <script>
+        // Función JavaScript para cambiar el color de fondo
+        function cambiarColor() {
+            // Array de colores que se usarán
+            const colores = ['#ff5733', '#33ff57', '#3357ff', '#ff33a1', '#a133ff', '#fff033', '#33ffeb'];
+
+            // Genera un índice aleatorio basado en la longitud del array
+            const indiceAleatorio = Math.floor(Math.random() * colores.length);
+
+            // Selecciona un color aleatorio
+            const nuevoColor = colores[indiceAleatorio];
+
+            // Aplica el nuevo color al fondo del cuerpo del documento (body)
+            document.body.style.backgroundColor = nuevoColor;
+
+            // Opcional: Cambiar el color del texto si el fondo es oscuro
+            if (nuevoColor === '#3357ff' || nuevoColor === '#a133ff') {
+                document.body.style.color = 'white';
+            } else {
+                document.body.style.color = 'black';
+            }
+        }
+    </script>
+
+</body>
+</html>
